@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>レンジ時間換算</title>
+  <meta name="description" content="電子レンジの加熱時間を500W・600W・900Wの間で換算します。">
+  <meta name="theme-color" content="#eef1f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151a19" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-title" content="レンジ換算">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>レンジ時間換算</h1>
+
+    <fieldset>
+      <legend>パッケージに書かれたワット数</legend>
+      <div class="watts">
+        <label><input type="radio" name="watt" value="500" checked><span>500W</span></label>
+        <label><input type="radio" name="watt" value="600"><span>600W</span></label>
+        <label><input type="radio" name="watt" value="900"><span>900W</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>パッケージに書かれた時間</legend>
+      <div class="time">
+        <div class="stepper">
+          <button type="button" id="min-down" aria-label="1分減らす">−</button>
+          <label><input id="min" type="text" inputmode="numeric" maxlength="2" autocomplete="off" value="3" aria-label="分"><span>分</span></label>
+          <button type="button" id="min-up" aria-label="1分増やす">＋</button>
+        </div>
+        <div class="stepper">
+          <button type="button" id="sec-down" aria-label="10秒減らす">−</button>
+          <label><input id="sec" type="text" inputmode="numeric" maxlength="3" autocomplete="off" value="0" aria-label="秒"><span>秒</span></label>
+          <button type="button" id="sec-up" aria-label="10秒増やす">＋</button>
+        </div>
+      </div>
+    </fieldset>
+
+    <section aria-labelledby="result-title">
+      <h2 id="result-title">温める時間</h2>
+      <div id="results" class="results" aria-live="polite" aria-atomic="true"></div>
+    </section>
+
+    <p class="note">計算上の目安です。様子を見ながら加熱してください。</p>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
